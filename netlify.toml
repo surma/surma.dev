@@ -30,3 +30,12 @@
   [headers.values]
     Cache-Control = "no-cache"
 
+
+# Web Key Directory (OpenPGP), direct method. Clients fetch the key
+# cross-origin, and a changed key must not stay cached for a year.
+[[headers]]
+  for = "/.well-known/openpgpkey/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Content-Type = "application/octet-stream"
+    Cache-Control = "max-age=3600"
