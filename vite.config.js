@@ -8,8 +8,6 @@ const entryPoints = glob.sync(resolve(__dirname, "./.tmp/**/*.html"));
 
 export default {
 	root: ".tmp",
-	// Copied to the output as-is, also dotfiles: .well-known (WKD).
-	publicDir: resolve(__dirname, "public"),
 	build: {
 		target: "esnext",
 		assetsInlineLimit: 0,
