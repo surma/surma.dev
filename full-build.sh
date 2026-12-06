@@ -13,4 +13,8 @@ export BRANCH
 
 PUBLIC_URL=${PUBLIC_URL:-"https://${TARGET_DOMAIN}"}
 npx eleventy
+# Vite copies .tmp/public to the output as-is. Eleventy writes the Atom feed
+# there. Add the repo's public/ (with dotfiles: .well-known for WKD).
+mkdir -p .tmp/public
+cp -R public/. .tmp/public/
 npx vite build
